@@ -122,7 +122,7 @@ function subRows(c){var st=c.staff||[];if(!st.length||EXS[c.id]===false)return""
 function waDigits(p){return String(p||"").replace(/\D/g,"").replace(/^00/,"").length}
 function waPh(p,addr){var d=String(p||"").replace(/\D/g,"");if(d.indexOf("00")==0)d=d.slice(2);var a=String(addr||"");var iq=/عراق|بغداد|بصر|أربيل|اربيل|موصل|نجف|كربلا|السليمانية|دهوك/.test(a),sa=/سعود|الرياض|جدة|جده|مكة|مكه|المدينة|الدمام|الخبر/.test(a),ae=/إمارات|امارات|دبي|أبوظبي|ابوظبي|الشارقة/.test(a);if(d.indexOf("0")==0){d=(iq?"964":sa?"966":ae?"971":"20")+d.slice(1);}else if(d.length==10&&d.charAt(0)=="1")d="20"+d;else if(iq&&d.length>=9&&d.charAt(0)=="7")d="964"+d;else if(sa&&d.length==9&&d.charAt(0)=="5")d="966"+d;return d}
 function waMsgHello(c){
- return "أهلاً "+(c.owner_name||"")+" 👋\nمعاك فريق حساب وان (HesabOne).\nحابين نطمن إن البرنامج ماشي معاك تمام في "+(c.shop_name||"")+"، ولو محتاج أي مساعدة أو تدريب أو عندك اقتراح، رد علينا هنا في أي وقت.\nشكراً لثقتك فينا 🌟\n— فريق HesabOne";
+ return "أهلاً "+(c.owner_name||"")+"\nمعاك فريق حساب وان (HesabOne).\nحابين نطمن إن البرنامج ماشي معاك تمام في "+(c.shop_name||"")+"، ولو محتاج أي مساعدة أو تدريب أو عندك اقتراح، رد علينا هنا في أي وقت.\nشكراً لثقتك فينا\n— فريق HesabOne";
 }
 function waMsgRenew(c){
  var ds=c.expires_at?new Date(c.expires_at).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}):"";
@@ -134,7 +134,7 @@ function waMsgRenew(c){
  else if(d===2)tail="اشتراك "+sh+" باقي له يومين وينتهي يوم "+ds+".";
  else if(d<=10)tail="اشتراك "+sh+" باقي له "+num(d)+" أيام وينتهي يوم "+ds+".";
  else tail="اشتراك "+sh+" باقي له "+num(d)+" يوم وينتهي يوم "+ds+".";
- return "أهلاً "+(c.owner_name||"")+" 👋\n"+tail+"\nلتجديد الاشتراك كلمنا على واتساب 01501050106.\nشكراً لثقتك فينا 🌟\n— فريق HesabOne";
+ return "أهلاً "+(c.owner_name||"")+"\n"+tail+"\nلتجديد الاشتراك كلمنا على واتساب 01501050106.\nشكراً لثقتك فينا\n— فريق HesabOne";
 }
 function waOpen(c,text){var ph=waPh(c.phone,c.address);if(ph.length<11)return say("رقم الموبايل غير واضح — عدّله من إدارة العميل");window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(text),"_blank","noopener");closeM();}
 function waHello(id){var c=C.filter(function(x){return x.id==id})[0];if(c)waOpen(c,waMsgHello(c));}

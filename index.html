@@ -126,14 +126,14 @@ function waMsgHello(c){
 }
 function waMsgRenew(c){
  var ds=c.expires_at?new Date(c.expires_at).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}):"";
- var d=Number(c.days_left),sh=c.shop_name||"",tail;
+ var d=Number(c.days_left),sh=c.shop_name||"",tail,num=function(n){try{return nAr(n)}catch(e){return String(n)}};
  if(c.days_left==null||!isFinite(d))tail="اشتراك "+sh+(ds?" بينتهي يوم "+ds:"")+".";
- else if(d<0)tail="اشتراك "+sh+" انتهى يوم "+ds+" (فاته "+(-d)+" يوم).";
+ else if(d<0){var m=-d;tail="اشتراك "+sh+" انتهى يوم "+ds+" ("+(m===1?"فاته يوم واحد":m===2?"فاته يومين":m<=10?"فاتوا "+num(m)+" أيام":"فاته "+num(m)+" يوم")+").";}
  else if(d===0)tail="اشتراك "+sh+" بينتهي النهارده "+ds+".";
  else if(d===1)tail="اشتراك "+sh+" باقي له يوم واحد وينتهي يوم "+ds+".";
  else if(d===2)tail="اشتراك "+sh+" باقي له يومين وينتهي يوم "+ds+".";
- else if(d<=10)tail="اشتراك "+sh+" باقي له "+d+" أيام وينتهي يوم "+ds+".";
- else tail="اشتراك "+sh+" باقي له "+d+" يوم وينتهي يوم "+ds+".";
+ else if(d<=10)tail="اشتراك "+sh+" باقي له "+num(d)+" أيام وينتهي يوم "+ds+".";
+ else tail="اشتراك "+sh+" باقي له "+num(d)+" يوم وينتهي يوم "+ds+".";
  return "أهلاً "+(c.owner_name||"")+" 👋\n"+tail+"\nلتجديد الاشتراك كلمنا على واتساب 01501050106.\nشكراً لثقتك فينا 🌟\n— فريق HesabOne";
 }
 function waOpen(c,text){var ph=waPh(c.phone,c.address);if(ph.length<11)return say("رقم الموبايل غير واضح — عدّله من إدارة العميل");window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(text),"_blank","noopener");closeM();}
